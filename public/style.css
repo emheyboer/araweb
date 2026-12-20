@@ -1,27 +1,29 @@
-html {
+:root {
     font-family: Verdana, sans-serif;
     touch-action: manipulation;
-    
+
     --color-low: green;
     --color-medium: darkorange;
     --color-high: red;
+
+    color-scheme: light dark;
+
+    --bg-color: #f5eddd;
+    --bg-color: light-dark(#f5eddd, #212734);
 }
 
-* {
-    box-sizing: border-box;
-    background-color: #f5eddd;
-}
-
-html,body {
+body,html {
     height: 100%;
     display: flex;
     flex-direction: column;
     margin: 0;
     padding: 0;
+    background-color: var(--bg-color);
+    color: contrast-color(var(--bg-color));
 }
 
 div.card-outer {
-    border: solid thin black;
+    border: solid thin contrast-color(var(--bg-color));
     width: max-content;
     height: max-content;
     margin: 1vh;
@@ -50,28 +52,6 @@ div {
     font-size: 4vmin;
 }
 
-.status-low {
-    color: var(--color-low);
-}
-.status-medium {
-    color: var(--color-medium);
-}
-.status-high {
-    color: var(--color-high);
-}
-
-@media (prefers-color-scheme: dark) {
-    html {
-        filter: invert(.90);
-    }
-
-    .status-low {
-        color: rgb(from var(--color-low) calc(255 - r) calc(255 - g) calc(255 - b));
-    }
-    .status-medium {
-        color: rgb(from var(--color-medium) calc(255 - r) calc(255 - g) calc(255 - b));
-    }
-    .status-high {
-        color: rgb(from var(--color-high) calc(255 - r) calc(255 - g) calc(255 - b));
-    }
-}
+.status-low {color: var(--color-low);}
+.status-medium {color: var(--color-medium);}
+.status-high {color: var(--color-high);}
